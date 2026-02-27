@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PUBG Tournament 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header {
+      margin-top: 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #facc15;
+      text-shadow: 2px 2px #000;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+
+    .countdown {
+      font-size: 2rem;
+      margin: 30px 0;
+      color: #22d3ee;
+    }
+
+    .register-btn {
+      background-color: #ef4444;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .register-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .rules {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 40px;
+      max-width: 600px;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .countdown {
+        font-size: 1.5rem;
+      }
+
+      .register-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PUBG MOBILE TOURNAMENT</h1>
+  <p>Get ready for the ultimate battle 🏆</p>
+</header>
+
+<div class="countdown" id="countdown">Loading countdown...</div>
+
+<a href="pubgtournament.html" target="_blank" class="register-btn">Register Now</a>
+
+<div class="rules">
+  <h2>Tournament Details</h2>
+  <p>🎮 Squad Match <br> 💰 Entry ₹10 <br> 🏅 Prize Pool : <br>1st ₹500, 2nd ₹250</p>
+  <p>💳 Payment via UPI</p>
+  <p>📅 Date: 01 June 2025</p>
+</div>
+
+<footer>
+  © 2025 PUBG Tournament | All rights reserved
+</footer>
+
+<script>
+  // Countdown Timer
+  const countdown = document.getElementById("countdown");
+  const eventDate = new Date("2025-06-01T22:00:00").getTime(); // CHANGE THIS
+
+  const interval = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance < 0) {
+      clearInterval(interval);
+      countdown.innerText = "Tournament Started!";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hrs = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdown.innerText = `${days}d ${hrs}h ${mins}m ${secs}s left`;
+  }, 1000);
+</script>
+
+</body>
+</html>

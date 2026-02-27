@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PUBG Tournament Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #1f1c2c, #928dab);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 14px 0 6px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    input {
+      background: #fff;
+      color: #000;
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img.qr {
+      width: 220px;
+      height: 220px;
+      display: block;
+      margin: 20px auto;
+      border: 4px solid #fff;
+      border-radius: 15px;
+    }
+
+    .tick-animation {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 5px solid #4caf50;
+      position: relative;
+      margin: 30px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: popIn 0.5s ease forwards;
+    }
+
+    .tick-animation::after {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 60px;
+      border-right: 5px solid #4caf50;
+      border-bottom: 5px solid #4caf50;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg) scale(0);
+      animation: tick 0.6s ease 0.3s forwards;
+    }
+
+    @keyframes tick {
+      0% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(0);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.2);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    p {
+      font-size: 15px;
+      margin: 10px 0;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      margin-top: 10px;
+      color: #ccc;
+    }
+
+    .error-message {
+      color: #ff4b4b;
+      font-size: 13px;
+      margin: 0 0 10px 0;
+      height: 18px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    /* Loader Overlay */
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      display: none;
+    }
+
+    .loader {
+      border: 8px solid #f3f3f3;
+      border-top: 8px solid #ff4b2b;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .telegram-link {
+    background: linear-gradient(135deg, #8e2de2, #ff6a00); /* Purple to Orange Gradient */
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite, pulseGlow 2.5s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(255, 106, 0, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.telegram-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.8);
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 106, 0, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.4);
+  }
+}
+
+    .telegram-link {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .telegram-link img {
+      width: 20px;
+      height: 20px;
+      padding-right: 5px;
+      filter: invert(1);
+      /* makes the icon white */
+    }
+
+    .bg-link {
+      color: white;
+      display: flex;
+      align-items: center;
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="telegram-link">
+    <a class="bg-link" href="https://t.me/esport_tournament_bgmi" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram" />
+      <span>Join Telegram for ID & Pass</span>
+    </a>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- 1st page -->
+  <div class="container" id="page1">
+    <h1>PUBG Tournament Registration</h1>
+    <input type="text" id="ign" placeholder="In-Game Name" required />
+    <div id="ignError" class="error-message"></div>
+    <input type="number" id="number" placeholder="Contact Number" required />
+    <div id="numberError" class="error-message"></div>
+    <button id="continueBtn" style="cursor: pointer;">Checking Slots...</button>
+  </div>
+
+  <div class="container hidden" id="page2">
+    <h1>Payment Details</h1>
+    <p>Please send ₹10 to UPI ID:</p>
+    <p><b>kavishmaurya3@axl</b></p>
+    <img src="subham QR.jpg" alt="UPI QR Code" class="qr" />
+    <input type="number" id="utr" placeholder="Enter UTR Number" required />
+    <div id="utrError" class="error-message"></div>
+    <button id="registerBtn">Submit Registration</button>
+  </div>
+
+  <div class="container hidden" id="successPage">
+    <h1>Registration Successful!</h1>
+    <div class="tick-animation"></div>
+    <p>Thank you for registering! We will add you in a telegram group for detaiils</p>
+    <p class="footer-note" style="color: rgb(253, 253, 78);">Join our Telegram channel for getting updates</p>
+  </div>
+
+  <script>
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const successPage = document.getElementById('successPage');
+    const loader = document.getElementById('loader');
+    const continueBtn = document.getElementById('continueBtn');
+    const registerBtn = document.getElementById('registerBtn');
+
+    let playerData = {};
+
+    continueBtn.addEventListener('click', () => {
+      const ignInput = document.getElementById('ign');
+      const numberInput = document.getElementById('number');
+      const ign = ignInput.value.trim();
+      const number = numberInput.value.trim();
+
+      let isValid = true;
+      document.getElementById('ignError').textContent = '';
+      document.getElementById('numberError').textContent = '';
+
+      if (!ign) {
+        document.getElementById('ignError').textContent = 'In-Game Name is required.';
+        ignInput.focus();
+        isValid = false;
+      }
+
+      if (!number) {
+        document.getElementById('numberError').textContent = 'Contact Number is required.';
+        if (isValid) numberInput.focus();
+        isValid = false;
+      } else if (!/^\d{10}$/.test(number)) {
+        document.getElementById('numberError').textContent = 'Enter a valid 10-digit number.';
+        if (isValid) numberInput.focus();
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      playerData = { ign, number };
+      page1.classList.add('hidden');
+      page2.classList.remove('hidden');
+    });
+
+    registerBtn.addEventListener('click', () => {
+      const utrInput = document.getElementById('utr');
+      const utr = utrInput.value.trim();
+      document.getElementById('utrError').textContent = '';
+
+      if (!utr) {
+        document.getElementById('utrError').textContent = 'Please enter the UTR number.';
+        utrInput.focus();
+        return;
+      }
+
+      playerData.utr = utr;
+      const timestamp = new Date().toLocaleString();
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbwquEa7Y2fC7zPV8yRvIPePlVrl71TsqnuqhQEYbUPzhAu9HSF1RrR6jixOQW_--q_abg/exec';
+
+      const formData = new FormData();
+      formData.append('ign', playerData.ign);
+      formData.append('number', playerData.number);
+      formData.append('utr', playerData.utr);
+      formData.append('timestamp', timestamp);
+
+      loader.style.display = 'flex'; // Show loader
+
+      fetch(scriptURL, { method: 'POST', body: formData })
+        .then(response => response.text())
+        .then(result => {
+          loader.style.display = 'none'; // Hide loader
+          if (result === "Success") {
+            page2.classList.add('hidden');
+            successPage.classList.remove('hidden');
+            setTimeout(() => {
+              document.getElementById('ign').value = '';
+              document.getElementById('number').value = '';
+              document.getElementById('utr').value = '';
+              // successPage.classList.add('hidden');
+              // page1.classList.remove('hidden');
+            });
+          } else {
+            document.getElementById('utrError').textContent = 'Submission failed. Try again.';
+            utrInput.focus();
+          }
+        })
+        .catch(error => {
+          loader.style.display = 'none'; // Hide loader
+          console.error('Error!', error.message);
+          document.getElementById('utrError').textContent = 'Network error. Try again.';
+          utrInput.focus();
+        });
+    });
+    // This function runs when page is loaded
+    window.addEventListener('load', () => {
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbwquEa7Y2fC7zPV8yRvIPePlVrl71TsqnuqhQEYbUPzhAu9HSF1RrR6jixOQW_--q_abg/exec';
+  const telegramURL = 'https://t.me/esport_tournament_bgmi'; // 🔁 Replace with your real channel link
+
+  const loader = document.getElementById('loader');
+  const continueBtn = document.getElementById('continueBtn');
+
+  // Show loader, hide button
+  loader.style.display = 'flex';
+  continueBtn.style.visibility = 'hidden';
+
+  fetch(scriptURL)
+    .then(response => response.json())
+    .then(data => {
+      const count = data.count || 0;
+
+      if (count >= 100) {
+        continueBtn.textContent = 'Slots Full – Join Telegram Channel';
+        continueBtn.classList.add('full'); // Custom class for styling
+        continueBtn.onclick = () => {
+          window.location.href = telegramURL;
+        };
+      } else {
+        continueBtn.textContent = `Continue (${count} / 100)`;
+        continueBtn.onclick = () => {
+          // Replace with your actual continue logic or redirection
+          alert('Proceeding with registration...');
+        };
+      }
+
+      // Hide loader, show button
+      loader.style.display = 'none';
+      continueBtn.style.visibility = 'visible';
+    })
+    .catch(error => {
+      console.error('Error fetching slot count:', error);
+      loader.innerText = 'Error loading slot info. Please try again.';
+    });
+});
+
+
+  </script>
+</body>
+
+</html>
